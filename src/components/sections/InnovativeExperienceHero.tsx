@@ -40,10 +40,10 @@ const NODES_DATA: Record<string, NodeData[]> = {
         { label: 'Ship & Iterate', description: 'Code reviews, debugging, and shipping features end to end.', orbitIndex: 1, position: 0.85, imageUrl: galleryPhoto(6) },
     ],
     experience: [
-        { label: 'Null Threat', description: 'Free offline malware scanner — four local engines, GPL v3.', orbitIndex: 0, position: 0.15, imageUrl: '/projects/null-threat-macbook-mockup.png' },
-        { label: 'ZeroTrace', description: 'Privacy-first on-device file sanitizer (Flutter + Rust).', orbitIndex: 1, position: 0.38, imageUrl: '/projects/zerotrace-macbook-mockup.png' },
-        { label: 'Phishing Detector', description: 'ML-based URL threat detection pipeline.', orbitIndex: 0, position: 0.58, imageUrl: '/projects/phishing-detector-macbook-mockup.png' },
-        { label: 'Face Recognition', description: 'OpenCV identity verification workflows.', orbitIndex: 1, position: 0.78, imageUrl: '/projects/face-recognition-macbook-mockup.png' },
+        { label: 'Null Threat', description: 'Free offline malware scanner — four local engines, GPL v3.', orbitIndex: 0, position: 0.12, imageUrl: '/projects/null-threat-macbook-mockup.png' },
+        { label: 'Nxtrive', description: 'Offline local RAG — chat with PDFs and documents on-device.', orbitIndex: 1, position: 0.32, imageUrl: '/projects/nxtrive-macbook-mockup.png' },
+        { label: 'ZeroTrace', description: 'Privacy-first on-device file sanitizer (Flutter + Rust).', orbitIndex: 0, position: 0.55, imageUrl: '/projects/zerotrace-macbook-mockup.png' },
+        { label: 'Phishing Detector', description: 'ML-based URL threat detection pipeline.', orbitIndex: 1, position: 0.78, imageUrl: '/projects/phishing-detector-macbook-mockup.png' },
     ],
 };
 

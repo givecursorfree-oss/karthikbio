@@ -82,6 +82,50 @@ export const portfolioData: PortfolioData = {
             ],
         },
         {
+            id: 'project-nxtrive',
+            slug: 'nxtrive',
+            title: 'Nxtrive',
+            description: 'Offline local RAG app — chat with PDFs and documents on your machine. Nothing leaves your device.',
+            longDescription:
+                'Nxtrive is a free, open-source offline local RAG desktop app for Windows, macOS, and Linux. Turn folders of PDFs, Word documents, Markdown files, and source code into a private knowledge base on your machine. Ask questions in plain language and get cited answers from a local LLM via Ollama — not a cloud API. Every document stays on your device with no API keys, no accounts, and no uploads to third-party servers. Supports drag-and-drop folder ingest, multiple collections, source citations, and fully offline chat after the initial model download.',
+            image: '/projects/nxtrive-macbook-mockup.png',
+            techStack: ['TypeScript', 'Python', 'Ollama', 'RAG', 'Electron', 'Vector DB'],
+            tools: ['VS Code', 'Git', 'GitHub', 'Vercel'],
+            status: 'ongoing',
+            demoUrl: 'https://nxtrive.vercel.app/',
+            repoUrl: 'https://nxtrive.vercel.app/',
+            startDate: '2026-02-01',
+            role: 'Full-Stack Developer',
+            customTimeline: 'Feb 2026 – Present',
+            team: 'Personal Project',
+            category: 'AI & Desktop',
+            highlights: ['100% Offline', 'MIT Licensed', 'Local RAG', 'Cross-Platform'],
+            features: [
+                {
+                    title: 'Local Document Intelligence',
+                    items: [
+                        'Ingest PDF, Word, Markdown, CSV, JSON, HTML, and source code folders',
+                        'Chunk and embed files into a local vector database on your machine',
+                        'Chat with cited passages pulled directly from your documents',
+                        'Organize multiple collections with drag-and-drop folder ingest',
+                    ],
+                },
+                {
+                    title: 'Privacy & Offline AI',
+                    items: [
+                        'Connects to Ollama for inference — no cloud API or API keys required',
+                        'Indexing and chat work fully offline after initial model download',
+                        'Ideal for NDAs, air-gapped environments, and sensitive research',
+                        'Free forever under MIT license on Windows, macOS, and Linux',
+                    ],
+                },
+            ],
+            galleryImages: [
+                '/projects/nxtrive-macbook-mockup.png',
+                '/projects/nxtrive-logo-mockup.png',
+            ],
+        },
+        {
             id: 'project-zerotrace',
             slug: 'zerotrace',
             title: 'ZeroTrace',
