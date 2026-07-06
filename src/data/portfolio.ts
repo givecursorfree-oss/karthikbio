@@ -37,6 +37,51 @@ export const portfolioData: PortfolioData = {
     },
     projects: [
         {
+            id: 'project-null-threat',
+            slug: 'null-threat',
+            title: 'Null Threat',
+            description: 'Free offline malware scanner for your entire machine — four local engines, no cloud uploads, no telemetry.',
+            longDescription:
+                'Null Threat is a free, open-source desktop security scanner that verifies every file on your device using four local detection engines: SHA-256 hash lookup (500K+ MalwareBazaar and NSRL signatures), signature scanning, YARA rule matching, and multi-stage deep analysis. Built for privacy-first users, developers, and security researchers — it runs fully offline with no subscription, no accounts, and zero telemetry. Features include real-time folder watch, AES-256 quarantine vault, transparent 0–100 risk scoring, and exportable scan reports for Windows, macOS, and Linux under GPL v3.',
+            image: '/projects/null-threat-macbook-mockup.png',
+            techStack: ['Python', 'YARA', 'Rust', 'TypeScript', 'Next.js', 'Electron'],
+            tools: ['VS Code', 'Git', 'GitHub', 'Vercel'],
+            status: 'ongoing',
+            demoUrl: 'https://null-threat.vercel.app/',
+            repoUrl: 'https://null-threat.vercel.app/',
+            startDate: '2026-01-01',
+            role: 'Full-Stack Developer',
+            customTimeline: 'Jan 2026 – Present',
+            team: 'Personal Project',
+            category: 'AI & Cybersecurity',
+            highlights: ['100% Offline', 'GPL v3', 'Four Engines', 'Cross-Platform'],
+            features: [
+                {
+                    title: 'Four Detection Engines',
+                    items: [
+                        'SHA-256 hash lookup against 500K+ MalwareBazaar and NSRL signatures',
+                        'Industry-standard local signature scanning for commodity threats',
+                        'YARA rules for polyglot and packed executable detection',
+                        'Deep analysis pipeline: Identity, Structure, Metadata, and Steganography',
+                    ],
+                },
+                {
+                    title: 'Privacy & Daily Security',
+                    items: [
+                        'Every scan runs locally — no cloud uploads or telemetry',
+                        'Real-time folder watch, quarantine vault, and exportable reports',
+                        'Transparent 0–100 risk scores with video-safe false-positive controls',
+                        'Free forever on Windows, macOS, and Linux',
+                    ],
+                },
+            ],
+            galleryImages: [
+                '/projects/null-threat-macbook-mockup.png',
+                '/projects/null-threat-hero-card.png',
+                '/projects/null-threat-logo-3d.png',
+            ],
+        },
+        {
             id: 'project-zerotrace',
             slug: 'zerotrace',
             title: 'ZeroTrace',

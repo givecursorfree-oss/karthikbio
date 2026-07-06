@@ -13,6 +13,7 @@ import {
 import { portfolioData } from "@/data/portfolio";
 
 const fallbackUrls = [
+  '/projects/null-threat-macbook-mockup.png',
   '/projects/zerotrace-macbook-mockup.png',
   '/projects/phishing-detector-macbook-mockup.png',
 ];
