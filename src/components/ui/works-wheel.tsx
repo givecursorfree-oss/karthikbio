@@ -258,11 +258,12 @@ export function WorksWheel({
       const distance = track.clientHeight - stage.h;
       if (distance <= 0) return;
       const scrollY = window.scrollY;
-      const start = scrollY + track.getBoundingClientRect().top;
+      // Use the same pixel boundaries for scroll destinations and re-entry checks.
+      const start = Math.round(scrollY + track.getBoundingClientRect().top);
       const end = start + distance;
       const step = distance / scrollSteps;
-      const enteringDown = previousY < start && scrollY > start;
-      const enteringUp = previousY > end && scrollY < end;
+      const enteringDown = previousY < start - 1 && scrollY > start + 1;
+      const enteringUp = previousY > end + 1 && scrollY < end - 1;
       const hashChanged = previousHash !== window.location.hash;
       const direct = directSelection.current !== null;
       directSelection.current = null;
@@ -271,10 +272,10 @@ export function WorksWheel({
       let nextY = scrollY;
       if (!direct && !hashChanged && (enteringDown || enteringUp || (previousY >= start - 1 && previousY <= end + 1))) {
         const position = clamp(turn.current - firstTurn, 0, scrollSteps);
-        if (scrollY > previousY && (enteringDown || position < scrollSteps - 0.01)) {
+        if (scrollY > previousY && (enteringDown || previousY < end - 1)) {
           const nextStop = enteringDown ? 0 : Math.min(scrollSteps, Math.floor(position + 0.01) + 1);
           nextY = Math.min(scrollY, Math.round(start + nextStop * step));
-        } else if (scrollY < previousY && (enteringUp || position > 0.01)) {
+        } else if (scrollY < previousY && (enteringUp || previousY > start + 1)) {
           const nextStop = enteringUp ? scrollSteps : Math.max(0, Math.ceil(position - 0.01) - 1);
           nextY = Math.max(scrollY, Math.round(start + nextStop * step));
         }
@@ -304,7 +305,8 @@ export function WorksWheel({
     }
     const distance = track.clientHeight - stage.h;
     const offset = (clamp(next - firstTurn, 0, scrollSteps) / scrollSteps) * distance;
-    const top = Math.round(window.scrollY + track.getBoundingClientRect().top + offset);
+    const start = Math.round(window.scrollY + track.getBoundingClientRect().top);
+    const top = start + Math.round(offset);
     if (top === Math.round(window.scrollY)) return;
     directSelection.current = top;
     window.scrollTo({ top, behavior: "instant" });
