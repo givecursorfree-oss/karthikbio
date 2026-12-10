@@ -4,7 +4,7 @@
 <html dir="ltr">
 <head>
 	<meta charset="utf-8">
-	<meta name="viewport" content="width=1200">
+	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 	<meta name="generator" content="Framer d22cd96">
 	<title>My Framer Site</title>
     <meta name="description" content="Made with Framer">
@@ -1109,6 +1109,15 @@
 
   .portfolio-intro-overlay { opacity: 1 !important; }
 
+  @media (max-width: 767px) and (orientation: portrait) {
+    .loader-bg-override {
+      bottom: auto !important;
+      height: 56.25vw !important;
+      transform: scaleY(var(--portfolio-shader-scale, 1));
+      transform-origin: top center;
+    }
+  }
+
   #main [data-framer-root] > .framer-1azkxcl,
   #__framer-badge-container, #__framer-editorbar-container {
     display: none !important;
@@ -1151,6 +1160,18 @@
     <!-- End of bodyEnd -->
 <script>
 (() => {
+  // Render the portrait shader in the same 16:9 proportions as the desktop
+  // design, then stretch just the background layer to the visible frame.
+  const sizeShader = () => {
+    const shaderHeight = window.innerWidth * 9 / 16;
+    document.documentElement.style.setProperty(
+      '--portfolio-shader-scale',
+      String(window.innerHeight / shaderHeight)
+    );
+  };
+  sizeShader();
+  window.addEventListener('resize', sizeShader, { passive: true });
+
   if (window.parent === window) return;
   let appeared = false;
   let previousOpacity = 1;
