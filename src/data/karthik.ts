@@ -101,7 +101,7 @@ export const projects: Project[] = [
   {
     id: 'phishing-detector',
     category: 'AI & Cybersecurity',
-    title: 'Phishing URL Detector',
+    title: 'Zurlix',
     description: 'ML system that classifies URLs as phishing or legitimate with PhiUSIIL.',
     image: `${ASSET}/projects/phishing-detector-macbook-mockup.png`,
     href: 'https://github.com/devzeromax',

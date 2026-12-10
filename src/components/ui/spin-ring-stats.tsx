@@ -72,7 +72,7 @@ const STATS: Stat[] = [
     title: "Detection\naccuracy",
     value: "97.8",
     unit: "%",
-    note: "Phishing detector, holdout set",
+    note: "Zurlix, holdout set",
     detail: "climb",
     icon: Gauge,
     tones: ["#b3cde0", "#7fa7c8", "#5384ad", "#3f6d94"],

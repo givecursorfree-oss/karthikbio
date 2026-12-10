@@ -279,14 +279,14 @@ export const projects: Project[] = [
   {
     slug: 'phishing-url-detector',
     badge: 'AI & Cybersecurity',
-    title: 'Phishing URL Detector',
+    title: 'Zurlix',
     byline:
       'Machine learning system that classifies URLs as phishing or legitimate using the PhiUSIIL dataset.',
     image: `${IMG}/phishing-detector-macbook-mockup.png`,
     cover: `${IMG}/phishing-detector-macbook-mockup.png`,
     icon: `${IMG}/phishing-detector-macbook-mockup.png`,
     href: '/projects/phishing-url-detector',
-    liveUrl: '',
+    liveUrl: 'https://zurlix-olive.vercel.app/',
     liveLabel: 'Website',
     year: '2025',
     overview: [
@@ -317,8 +317,8 @@ export function getNextProject(slug: string) {
 export const impactSection = {
   caption: 'SIGNAL',
   title: 'Proof in the curve',
-  lead: 'Not a vanity counter — the Phishing URL Detector’s validation accuracy across training runs, so the work can show its spine instead of only its screenshots.',
-  linkLabel: 'Open Phishing URL Detector',
+  lead: 'Not a vanity counter — the Zurlix’s validation accuracy across training runs, so the work can show its spine instead of only its screenshots.',
+  linkLabel: 'Open Zurlix',
   href: '/projects/phishing-url-detector',
   accent: '#4f8ef7',
   chartTitle: 'Detection accuracy',
@@ -434,7 +434,7 @@ export const credentialsSection = {
       label: 'AI Specialization',
       detail: 'Artificial intelligence & machine-learning track',
       about:
-        'An AI specialization track completed through Oracle\u2019s learning programme, covering artificial-intelligence and machine-learning foundations. It is part of the groundwork behind the detection models in Null Threat and the Phishing URL Detector.',
+        'An AI specialization track completed through Oracle\u2019s learning programme, covering artificial-intelligence and machine-learning foundations. It is part of the groundwork behind the detection models in Null Threat and the Zurlix.',
       color: '#e0654f',
       verifyUrl: 'https://certview.oracle.com',
     },
