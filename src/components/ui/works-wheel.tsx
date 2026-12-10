@@ -244,15 +244,43 @@ export function WorksWheel({
   }, [metrics, stage.h, count, last, reduced]);
 
   const followPage = metrics.compact && scrollTrack !== undefined;
+  const directSelection = React.useRef<number | null>(null);
 
   React.useEffect(() => {
     const track = scrollTrack?.current;
     if (!followPage || !track || last === 0) return;
 
+    let previousY = window.scrollY;
+    let previousHash = window.location.hash;
     const sync = () => {
       const distance = track.clientHeight - stage.h;
       if (distance <= 0) return;
-      const progress = clamp(-track.getBoundingClientRect().top / distance, 0, 1);
+      const scrollY = window.scrollY;
+      const start = scrollY + track.getBoundingClientRect().top;
+      const end = start + distance;
+      const step = distance / last;
+      const enteringDown = previousY < start && scrollY > start;
+      const enteringUp = previousY > end && scrollY < end;
+      const hashChanged = previousHash !== window.location.hash;
+      const direct = directSelection.current !== null;
+      directSelection.current = null;
+      previousHash = window.location.hash;
+
+      let nextY = scrollY;
+      if (!direct && !hashChanged && (enteringDown || enteringUp || (previousY >= start - 1 && previousY <= end + 1))) {
+        const position = clamp(turn.current - 1, 0, last);
+        if (scrollY > previousY && (enteringDown || position < last - 0.01)) {
+          const nextStop = enteringDown ? 0 : Math.min(last, Math.floor(position + 0.01) + 1);
+          nextY = Math.min(scrollY, Math.round(start + nextStop * step));
+        } else if (scrollY < previousY && (enteringUp || position > 0.01)) {
+          const nextStop = enteringUp ? last : Math.max(0, Math.ceil(position - 0.01) - 1);
+          nextY = Math.max(scrollY, Math.round(start + nextStop * step));
+        }
+      }
+
+      if (nextY !== scrollY) window.scrollTo({ top: nextY, behavior: "instant" });
+      previousY = nextY;
+      const progress = clamp((nextY - start) / distance, 0, 1);
       const position = progress * last;
       const next = 1 + (reduced ? Math.round(position) : position);
       if (next !== target.current) {
@@ -274,10 +302,10 @@ export function WorksWheel({
     }
     const distance = track.clientHeight - stage.h;
     const offset = (clamp(next - 1, 0, last) / last) * distance;
-    window.scrollTo({
-      top: window.scrollY + track.getBoundingClientRect().top + offset,
-      behavior: reduced ? "instant" : "smooth",
-    });
+    const top = Math.round(window.scrollY + track.getBoundingClientRect().top + offset);
+    if (top === Math.round(window.scrollY)) return;
+    directSelection.current = top;
+    window.scrollTo({ top, behavior: "instant" });
   };
 
   const to = React.useCallback(
@@ -296,8 +324,20 @@ export function WorksWheel({
     if (!el) return;
     const onWheel = (event: WheelEvent) => {
       if (metrics.compact || event.ctrlKey || !event.deltaY) return;
-      const next = target.current + event.deltaY / WHEEL_UNITS;
-      if (next > 0 && next < last + 1) event.preventDefault();
+      if (!event.cancelable) return;
+      const forward = event.deltaY > 0;
+      const atEdge = forward
+        ? turn.current >= last + 1 - 0.001 && target.current === last + 1
+        : turn.current <= 0.001 && target.current === 0;
+      if (atEdge) return;
+      const stop = forward
+        ? Math.floor(turn.current + 0.001) + 1
+        : Math.ceil(turn.current - 0.001) - 1;
+      const delta = event.deltaY / WHEEL_UNITS;
+      const next = forward
+        ? Math.min(target.current + delta, stop)
+        : Math.max(target.current + delta, stop);
+      event.preventDefault();
       to(next);
       // A wheel gesture arrives as a burst of events with no end of its own, so
       // the rest position is whatever notch it happened to stop on. Left there
