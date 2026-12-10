@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/karthik-avatar.png" />
+    <!-- mobile-native §7/§10: viewport-fit=cover lets the page paint under the
+         notch (env(safe-area-inset-*) in CSS pads content back out; without
+         this meta those values are 0). interactive-widget makes Android
+         Chrome shrink the layout viewport when the keyboard opens.
+         No user-scalable=no / maximum-scale — zoom is never disabled (§4). -->
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+    />
+    <!-- theme-color matches the colour at the very top of the page
+         (--background #010103 in both schemes; this site is dark-only, so
+         color-scheme is dark rather than light dark) -->
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#010103" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#010103" />
+    <meta name="color-scheme" content="dark" />
+    <style>html { background-color: #010103; }</style>
+    <title>Karthik M | Full Stack Developer & Cybersecurity</title>
+    <meta
+      name="description"
+      content="AI enthusiast, ethical hacker, and full-stack developer building secure AI systems and privacy-first products."
+    />
+    <meta property="og:title" content="Karthik M | Full Stack Developer & Cybersecurity" />
+    <meta
+      property="og:description"
+      content="AI enthusiast, ethical hacker, and full-stack developer building secure AI systems and privacy-first products."
+    />
+    <meta
+      property="og:image"
+      content="https://karthikbio.vercel.app/projects/null-threat-macbook-mockup.png"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://framerusercontent.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@1&family=Inter:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

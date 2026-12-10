@@ -1,0 +1,8 @@
+/* Tailwind v4 for src/components/ui (CardDeal, SpinRingStats, PeakChart-era additions).
+   Theme + utilities only — no preflight: src/index.css (Apollo) owns the reset and
+   design tokens, and a global preflight would silently rewrite it. The theme layer
+   is required: without it, spacing/colour utilities resolve against nothing and
+   are silently not generated. Kept in its own entry so Tailwind's parser never
+   has to process the Apollo stylesheet. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);

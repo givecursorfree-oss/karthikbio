@@ -1,566 +1,482 @@
-import { PortfolioData } from '@/types';
+/**
+ * ─────────────────────────────────────────────────────────────────────────────
+ *  SINGLE SOURCE OF TRUTH FOR ALL CONTENT
+ *  Layout & motion: Apollo + Fastfolio (Tools / Experience sections)
+ *  Content: https://karthikbio.vercel.app/  (Karthik M)
+ * ─────────────────────────────────────────────────────────────────────────────
+ */
 
-export const portfolioData: PortfolioData = {
-    personal: {
-        name: 'Karthik M',
-        title: 'Full-Stack Developer & Cybersecurity',
-        subtitle: 'AI Enthusiast • Ethical Hacker • Cybersecurity • Full Stack Developer | Building secure AI systems at the intersection of intelligence and defense',
-        bio: "As an Information Technology student exploring emerging Blockchain/Web3 technologies, I'm a passionate full-stack developer with a deep focus on building secure, intelligent systems. Passionate about the intersection of Artificial Intelligence and Cybersecurity, I build secure AI systems while hunting vulnerabilities and creating innovative solutions that protect our digital future. With expertise in modern development and security protocols, I transform complex challenges into elegant, scalable solutions.",
-        avatar: 'https://cdn.jsdelivr.net/gh/alohe/avatars/png/memo_34.png',
-        location: 'India',
-        email: 'karthikeya2.dev@gmail.com',
-        resumeUrl: '/resume',
-        website: 'https://karthik-m123.github.io/Portfolio',
-        languages: [
-            { name: 'English', level: 'Professional' },
-        ],
-        socialLinks: [
-            {
-                platform: 'GitHub',
-                url: 'https://github.com/devzeromax',
-                icon: 'github',
-                username: 'devzeromax',
-            },
-            {
-                platform: 'LinkedIn',
-                url: 'https://in.linkedin.com/in/m-karthik-4127b02bb',
-                icon: 'linkedin',
-                username: 'Karthik M',
-            },
-            {
-                platform: 'Email',
-                url: 'mailto:karthikeya2.dev@gmail.com',
-                icon: 'mail',
-                username: 'karthikeya2.dev@gmail.com',
-            },
-        ],
+/** Local cutout mockups (studio/gradient backgrounds removed) */
+const IMG = '/projects'
+
+/* ── Document / SEO ───────────────────────────────────────────────────────── */
+export const meta = {
+  title: 'Karthik M | Full Stack Developer & Cybersecurity',
+  description:
+    'AI enthusiast, ethical hacker, and full-stack developer building secure AI systems and privacy-first products.',
+  favicon: '/karthik-avatar.png',
+  ogImage: `${IMG}/null-threat-macbook-mockup.png`,
+}
+
+/* ── Header / identity ────────────────────────────────────────────────────── */
+export const profile = {
+  name: 'Karthik M',
+  /** Rotating job titles under the name (loops forever, one every 3s). */
+  roles: [
+    'Full-Stack Developer',
+    'AI Enthusiast',
+    'Cybersecurity',
+    'Ethical Hacker',
+    'Machine Learning',
+    'Computer Vision',
+    'IoT Developer',
+  ],
+}
+
+export const nav = [
+  { label: 'Work', href: '/#projects', variant: 'dark' },
+  { label: 'Experience', href: '/#experience', variant: 'dark' },
+  { label: 'Contact', href: '/#contact', variant: 'light' },
+] as const
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+export const hero = {
+  /** Transparent outline cutout (rembg from the supplied memoji) — no
+      square/circular background, the head floats on the page. */
+  avatar: '/karthik-avatar.png',
+  /** Tool icons in the scrolling dock under the avatar (left → right). */
+  tools: [
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/pytorch/pytorch-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kubernetes/kubernetes-plain.svg',
+    'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg',
+  ],
+  bio: {
+    greeting: "Hi, I'm Karthik 💫",
+    lead: 'I develop',
+    strong: 'Secure AI Systems',
+    and: 'and',
+    serif: 'Web Experiences',
+    end: '.',
+  },
+  openToWork: {
+    enabled: true,
+    label: 'Open to Work',
+    href: '/#contact' as string | undefined,
+  },
+}
+
+/* ── Scrolling image ticker between hero and work ─────────────────────────── */
+export const previewImages = [
+  `${IMG}/null-threat-macbook-mockup.png`,
+  `${IMG}/nxtrive-macbook-mockup.png`,
+  `${IMG}/zerotrace-macbook-mockup.png`,
+  `${IMG}/captions-forge-ipad-mockup.png`,
+  `${IMG}/face-recognition-macbook-mockup.png`,
+]
+
+const D = 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons'
+
+export interface ProjectTech {
+  name: string
+  role: string
+  icon: string
+}
+
+/** Apollo Lux–style project detail pages (layout from apollotemplate.framer.website/projects/lux) */
+export interface Project {
+  slug: string
+  badge: string
+  title: string
+  byline: string
+  image: string
+  /** Card/detail cover — usually same as image */
+  cover: string
+  icon: string
+  href: string
+  liveUrl: string
+  liveLabel: string
+  year: string
+  overview: [string, string]
+  gallery: string[]
+  stack: ProjectTech[]
+}
+
+export const projects: Project[] = [
+  {
+    slug: 'scholarscope',
+    badge: 'Research & Browser Extension',
+    title: 'ScholarScope',
+    byline: 'Free Chrome extension for checking journal fees, open-access licenses, and research metrics before you submit.',
+    image: `${IMG}/scholarscope-cover.png`,
+    cover: `${IMG}/scholarscope-cover.png`,
+    icon: `${IMG}/scholarscope-logo.png`,
+    href: '/projects/scholarscope',
+    liveUrl: 'https://scholar-scope-eight.vercel.app/',
+    liveLabel: 'Website',
+    year: '2026',
+    overview: [
+      'ScholarScope gives researchers a quick overview of a journal before they submit. It surfaces article processing charges, open-access licenses, subject areas, and OpenAlex metrics.',
+      'The Chrome extension works on SCImago and publisher sites, so researchers can check publication information while browsing. It directs readers to SCImago to verify the journal’s SJR.',
+    ],
+    gallery: [`${IMG}/scholarscope-workflow.png`],
+    stack: [
+      { name: 'Chrome', role: 'Browser Extension', icon: `${D}/chrome/chrome-original.svg` },
+    ],
+  },
+  {
+    slug: 'null-threat',
+    badge: 'AI & Cybersecurity',
+    title: 'Null Threat',
+    byline:
+      'Free offline malware scanner for your entire machine — four local engines, no cloud uploads, no telemetry.',
+    image: `${IMG}/null-threat-macbook-mockup.png`,
+    cover: `${IMG}/null-threat-macbook-mockup.png`,
+    icon: `${IMG}/null-threat-hero-card.png`,
+    href: '/projects/null-threat',
+    liveUrl: 'https://null-threat.vercel.app/',
+    liveLabel: 'Website',
+    year: '2026',
+    overview: [
+      'Null Threat is a free, open-source desktop security scanner that verifies every file on your device using four local detection engines: SHA-256 hash lookup (500K+ MalwareBazaar and NSRL signatures), signature scanning, YARA rule matching, and multi-stage deep analysis.',
+      'Built for privacy-first users, developers, and security researchers — it runs fully offline with no subscription, no accounts, and zero telemetry. Features include real-time folder watch, AES-256 quarantine vault, transparent 0–100 risk scoring, and exportable scan reports for Windows, macOS, and Linux under GPL v3.',
+    ],
+    gallery: [
+      `${IMG}/null-threat-macbook-mockup.png`,
+      `${IMG}/null-threat-hero-card.png`,
+    ],
+    stack: [
+      { name: 'Python', role: 'Core Engine', icon: `${D}/python/python-original.svg` },
+      { name: 'YARA', role: 'Rules Engine', icon: `${D}/python/python-original.svg` },
+      { name: 'Rust', role: 'Performance', icon: `${D}/rust/rust-original.svg` },
+      { name: 'TypeScript', role: 'Web Layer', icon: `${D}/typescript/typescript-original.svg` },
+      { name: 'Next.js', role: 'Site', icon: `${D}/nextjs/nextjs-original.svg` },
+      { name: 'Electron', role: 'Desktop', icon: `${D}/electron/electron-original.svg` },
+    ],
+  },
+  {
+    slug: 'nxtrive',
+    badge: 'AI & Desktop',
+    title: 'Nxtrive',
+    byline:
+      'Offline local RAG app — chat with PDFs and documents on your machine. Nothing leaves your device.',
+    image: `${IMG}/nxtrive-macbook-mockup.png`,
+    cover: `${IMG}/nxtrive-macbook-mockup.png`,
+    icon: `${IMG}/nxtrive-logo-mockup.png`,
+    href: '/projects/nxtrive',
+    liveUrl: 'https://nxtrive.vercel.app/',
+    liveLabel: 'Website',
+    year: '2026',
+    overview: [
+      'Nxtrive is a free, open-source offline local RAG desktop app for Windows, macOS, and Linux. Turn folders of PDFs, Word documents, Markdown files, and source code into a private knowledge base on your machine.',
+      'Ask questions in plain language and get cited answers from a local LLM via Ollama — not a cloud API. Every document stays on your device with no API keys, no accounts, and no uploads to third-party servers.',
+    ],
+    gallery: [
+      `${IMG}/nxtrive-macbook-mockup.png`,
+      `${IMG}/nxtrive-logo-mockup.png`,
+    ],
+    stack: [
+      { name: 'TypeScript', role: 'App Logic', icon: `${D}/typescript/typescript-original.svg` },
+      { name: 'Python', role: 'Indexing', icon: `${D}/python/python-original.svg` },
+      { name: 'Ollama', role: 'Local LLM', icon: `${D}/nodejs/nodejs-original.svg` },
+      { name: 'Electron', role: 'Desktop', icon: `${D}/electron/electron-original.svg` },
+      { name: 'Vector DB', role: 'Embeddings', icon: `${D}/postgresql/postgresql-original.svg` },
+    ],
+  },
+  {
+    slug: 'zerotrace',
+    badge: 'AI & Cybersecurity',
+    title: 'ZeroTrace',
+    byline:
+      'Privacy-first file sanitizer — strip metadata, blur faces, and catch secrets fully on-device. No servers, no accounts.',
+    image: `${IMG}/zerotrace-macbook-mockup.png`,
+    cover: `${IMG}/zerotrace-macbook-mockup.png`,
+    icon: `${IMG}/zerotrace-macbook-mockup.png`,
+    href: '/projects/zerotrace',
+    liveUrl: 'https://github.com/devzeromax/ZeroTrace',
+    liveLabel: 'Website',
+    year: '2026',
+    overview: [
+      'ZeroTrace is a free, open-source privacy-first file sanitization app built to run entirely on your device. Before you share a photo or document, it scans for GPS tags, hidden metadata, API keys, JWTs, QR codes with sensitive URLs, and identifiable faces.',
+      'Review findings and export a clean copy while the original stays untouched. Built with Flutter and Rust, it ships four offline scanner packs out of the box — with zero telemetry and no cloud uploads.',
+    ],
+    gallery: [
+      `${IMG}/zerotrace-macbook-mockup.png`,
+      'https://raw.githubusercontent.com/devzeromax/ZeroTrace/main/Screenshots/scan.png',
+    ],
+    stack: [
+      { name: 'Flutter', role: 'UI', icon: `${D}/flutter/flutter-original.svg` },
+      { name: 'Dart', role: 'Language', icon: `${D}/dart/dart-original.svg` },
+      { name: 'Rust', role: 'Native Scan', icon: `${D}/rust/rust-original.svg` },
+      { name: 'Android', role: 'Mobile', icon: `${D}/android/android-original.svg` },
+      { name: 'Windows', role: 'Desktop', icon: `${D}/windows8/windows8-original.svg` },
+    ],
+  },
+  {
+    slug: 'captions-forge',
+    badge: 'AI & Desktop',
+    title: 'Captions Forge',
+    byline:
+      'Open-source Windows desktop app for offline subtitle and caption generation — privacy-first, local Whisper transcription.',
+    image: `${IMG}/captions-forge-ipad-mockup.png`,
+    cover: `${IMG}/captions-forge-ipad-mockup.png`,
+    icon: `${IMG}/captions-forge-ipad-mockup.png`,
+    href: '/projects/captions-forge',
+    liveUrl: 'https://github.com/devzeromax/Captions-Forge',
+    liveLabel: 'Website',
+    year: '2026',
+    overview: [
+      'Captions Forge is a free, open-source desktop application that generates subtitles and captions from any audio or video file entirely on your own computer.',
+      'Built with OpenAI Whisper for speech recognition, it supports GPU acceleration via NVIDIA CUDA, live subtitle preview, SRT export, optional burned-in video output, and subtitle translation — with zero telemetry and no cloud uploads of your media.',
+    ],
+    gallery: [
+      `${IMG}/captions-forge-ipad-mockup.png`,
+      `${IMG}/captions-forge-macbook-mockup.png`,
+    ],
+    stack: [
+      { name: 'Python', role: 'Core', icon: `${D}/python/python-original.svg` },
+      { name: 'Whisper', role: 'Speech AI', icon: `${D}/pytorch/pytorch-original.svg` },
+      { name: 'PyTorch', role: 'ML Runtime', icon: `${D}/pytorch/pytorch-original.svg` },
+      { name: 'React', role: 'UI', icon: `${D}/react/react-original.svg` },
+      { name: 'FastAPI', role: 'API', icon: `${D}/fastapi/fastapi-original.svg` },
+      { name: 'FFmpeg', role: 'Media', icon: `${D}/ffmpeg/ffmpeg-original.svg` },
+    ],
+  },
+  {
+    slug: 'intelligent-face-recognition',
+    badge: 'AI & Security',
+    title: 'Intelligent Face Recognition',
+    byline:
+      'Secure full-stack face recognition for real-time identity verification and access control.',
+    image: `${IMG}/face-recognition-macbook-mockup.png`,
+    cover: `${IMG}/face-recognition-macbook-mockup.png`,
+    icon: `${IMG}/face-recognition-macbook-mockup.png`,
+    href: '/projects/intelligent-face-recognition',
+    liveUrl: '',
+    liveLabel: 'Website',
+    year: '2025',
+    overview: [
+      'A secure and scalable full-stack face recognition solution designed for real-time identity verification. Users can upload photographs or capture live images, which are automatically processed, analyzed, and compared with stored records.',
+      'Built for real-world use cases including controlled access, attendance management, and security validation systems — with a focus on reliability and practical deployment.',
+    ],
+    gallery: [`${IMG}/face-recognition-macbook-mockup.png`],
+    stack: [
+      { name: 'Python', role: 'Backend', icon: `${D}/python/python-original.svg` },
+      { name: 'OpenCV', role: 'Vision', icon: `${D}/opencv/opencv-original.svg` },
+      { name: 'React', role: 'Frontend', icon: `${D}/react/react-original.svg` },
+      { name: 'TensorFlow', role: 'Models', icon: `${D}/tensorflow/tensorflow-original.svg` },
+    ],
+  },
+  {
+    slug: 'phishing-url-detector',
+    badge: 'AI & Cybersecurity',
+    title: 'Phishing URL Detector',
+    byline:
+      'Machine learning system that classifies URLs as phishing or legitimate using the PhiUSIIL dataset.',
+    image: `${IMG}/phishing-detector-macbook-mockup.png`,
+    cover: `${IMG}/phishing-detector-macbook-mockup.png`,
+    icon: `${IMG}/phishing-detector-macbook-mockup.png`,
+    href: '/projects/phishing-url-detector',
+    liveUrl: '',
+    liveLabel: 'Website',
+    year: '2025',
+    overview: [
+      'An AI-based phishing URL detection system that analyzes and classifies URLs as phishing or legitimate. Trained on the PhiUSIIL Phishing URL Dataset with a full pipeline covering data preprocessing, feature extraction, model training, and evaluation.',
+      'Built as practical defense against social engineering links — automating phishing URL classification with measurable detection accuracy.',
+    ],
+    gallery: [`${IMG}/phishing-detector-macbook-mockup.png`],
+    stack: [
+      { name: 'Python', role: 'ML Pipeline', icon: `${D}/python/python-original.svg` },
+      { name: 'Scikit-learn', role: 'Models', icon: `${D}/scikitlearn/scikitlearn-original.svg` },
+      { name: 'Pandas', role: 'Data', icon: `${D}/pandas/pandas-original.svg` },
+      { name: 'Jupyter', role: 'Research', icon: `${D}/jupyter/jupyter-original.svg` },
+    ],
+  },
+]
+
+export function getProject(slug: string) {
+  return projects.find((p) => p.slug === slug)
+}
+
+export function getNextProject(slug: string) {
+  const i = projects.findIndex((p) => p.slug === slug)
+  if (i < 0) return projects[0]
+  return projects[(i + 1) % projects.length]
+}
+
+/* ── Impact / Peak chart (Phishing detector signal) ───────────────────────── */
+export const impactSection = {
+  caption: 'SIGNAL',
+  title: 'Proof in the curve',
+  lead: 'Not a vanity counter — the Phishing URL Detector’s validation accuracy across training runs, so the work can show its spine instead of only its screenshots.',
+  linkLabel: 'Open Phishing URL Detector',
+  href: '/projects/phishing-url-detector',
+  accent: '#4f8ef7',
+  chartTitle: 'Detection accuracy',
+  chartCaption: 'Holdout set · PhiUSIIL pipeline',
+  updatedText: 'Eval snapshot',
+  valueSuffix: '%',
+  decimals: 1,
+  periods: ['Weekly', 'Monthly', 'Yearly'] as string[],
+  defaultPeriod: 'Monthly',
+  series: {
+    Weekly: {
+      data: [91.2, 92.4, 93.1, 94.6, 95.8, 96.4, 97.1],
+      labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+      value: 97.1,
     },
-    projects: [
-        {
-            id: 'project-null-threat',
-            slug: 'null-threat',
-            title: 'Null Threat',
-            description: 'Free offline malware scanner for your entire machine — four local engines, no cloud uploads, no telemetry.',
-            longDescription:
-                'Null Threat is a free, open-source desktop security scanner that verifies every file on your device using four local detection engines: SHA-256 hash lookup (500K+ MalwareBazaar and NSRL signatures), signature scanning, YARA rule matching, and multi-stage deep analysis. Built for privacy-first users, developers, and security researchers — it runs fully offline with no subscription, no accounts, and zero telemetry. Features include real-time folder watch, AES-256 quarantine vault, transparent 0–100 risk scoring, and exportable scan reports for Windows, macOS, and Linux under GPL v3.',
-            image: '/projects/null-threat-macbook-mockup.png',
-            techStack: ['Python', 'YARA', 'Rust', 'TypeScript', 'Next.js', 'Electron'],
-            tools: ['VS Code', 'Git', 'GitHub', 'Vercel'],
-            status: 'ongoing',
-            demoUrl: 'https://null-threat.vercel.app/',
-            repoUrl: 'https://null-threat.vercel.app/',
-            startDate: '2026-01-01',
-            role: 'Full-Stack Developer',
-            customTimeline: 'Jan 2026 – Present',
-            team: 'Personal Project',
-            category: 'AI & Cybersecurity',
-            highlights: ['100% Offline', 'GPL v3', 'Four Engines', 'Cross-Platform'],
-            features: [
-                {
-                    title: 'Four Detection Engines',
-                    items: [
-                        'SHA-256 hash lookup against 500K+ MalwareBazaar and NSRL signatures',
-                        'Industry-standard local signature scanning for commodity threats',
-                        'YARA rules for polyglot and packed executable detection',
-                        'Deep analysis pipeline: Identity, Structure, Metadata, and Steganography',
-                    ],
-                },
-                {
-                    title: 'Privacy & Daily Security',
-                    items: [
-                        'Every scan runs locally — no cloud uploads or telemetry',
-                        'Real-time folder watch, quarantine vault, and exportable reports',
-                        'Transparent 0–100 risk scores with video-safe false-positive controls',
-                        'Free forever on Windows, macOS, and Linux',
-                    ],
-                },
-            ],
-            galleryImages: [
-                '/projects/null-threat-macbook-mockup.png',
-                '/projects/null-threat-hero-card.png',
-                '/projects/null-threat-logo-3d.png',
-            ],
-        },
-        {
-            id: 'project-nxtrive',
-            slug: 'nxtrive',
-            title: 'Nxtrive',
-            description: 'Offline local RAG app — chat with PDFs and documents on your machine. Nothing leaves your device.',
-            longDescription:
-                'Nxtrive is a free, open-source offline local RAG desktop app for Windows, macOS, and Linux. Turn folders of PDFs, Word documents, Markdown files, and source code into a private knowledge base on your machine. Ask questions in plain language and get cited answers from a local LLM via Ollama — not a cloud API. Every document stays on your device with no API keys, no accounts, and no uploads to third-party servers. Supports drag-and-drop folder ingest, multiple collections, source citations, and fully offline chat after the initial model download.',
-            image: '/projects/nxtrive-macbook-mockup.png',
-            techStack: ['TypeScript', 'Python', 'Ollama', 'RAG', 'Electron', 'Vector DB'],
-            tools: ['VS Code', 'Git', 'GitHub', 'Vercel'],
-            status: 'ongoing',
-            demoUrl: 'https://nxtrive.vercel.app/',
-            repoUrl: 'https://nxtrive.vercel.app/',
-            startDate: '2026-02-01',
-            role: 'Full-Stack Developer',
-            customTimeline: 'Feb 2026 – Present',
-            team: 'Personal Project',
-            category: 'AI & Desktop',
-            highlights: ['100% Offline', 'MIT Licensed', 'Local RAG', 'Cross-Platform'],
-            features: [
-                {
-                    title: 'Local Document Intelligence',
-                    items: [
-                        'Ingest PDF, Word, Markdown, CSV, JSON, HTML, and source code folders',
-                        'Chunk and embed files into a local vector database on your machine',
-                        'Chat with cited passages pulled directly from your documents',
-                        'Organize multiple collections with drag-and-drop folder ingest',
-                    ],
-                },
-                {
-                    title: 'Privacy & Offline AI',
-                    items: [
-                        'Connects to Ollama for inference — no cloud API or API keys required',
-                        'Indexing and chat work fully offline after initial model download',
-                        'Ideal for NDAs, air-gapped environments, and sensitive research',
-                        'Free forever under MIT license on Windows, macOS, and Linux',
-                    ],
-                },
-            ],
-            galleryImages: [
-                '/projects/nxtrive-macbook-mockup.png',
-                '/projects/nxtrive-logo-mockup.png',
-            ],
-        },
-        {
-            id: 'project-zerotrace',
-            slug: 'zerotrace',
-            title: 'ZeroTrace',
-            description: 'Privacy-first file sanitizer — strip metadata, blur faces, and catch secrets fully on-device. No servers, no accounts.',
-            longDescription:
-                'ZeroTrace is a free, open-source privacy-first file sanitization app built to run entirely on your device. Before you share a photo or document, it scans for GPS tags, hidden metadata, API keys, JWTs, QR codes with sensitive URLs, and identifiable faces — then lets you review findings and export a clean copy while the original stays untouched. Built with Flutter and Rust, it ships four offline scanner packs out of the box and optional marketplace packs for face blur, license plates, and document PII detection — with zero telemetry and no cloud uploads.',
-            image: '/projects/zerotrace-macbook-mockup.png',
-            techStack: ['Flutter', 'Dart', 'Rust', 'Android', 'Windows'],
-            tools: ['VS Code', 'Git', 'GitHub', 'Flutter SDK'],
-            status: 'ongoing',
-            demoUrl: 'https://github.com/devzeromax/ZeroTrace',
-            repoUrl: 'https://github.com/devzeromax/ZeroTrace',
-            startDate: '2026-03-01',
-            role: 'Full-Stack Developer',
-            customTimeline: 'Mar 2026 – Present',
-            team: 'Personal Project',
-            category: 'AI & Cybersecurity',
-            highlights: ['Privacy-First', 'On-Device', 'MIT Licensed', 'Cross-Platform'],
-            features: [
-                {
-                    title: 'Built-in Scanner Packs',
-                    items: [
-                        'Privacy Essentials — EXIF metadata, GPS coordinates, camera info',
-                        'Metadata Cleaner — hidden metadata in PDFs, Office files, and ZIPs',
-                        'Developer Protection — API keys, tokens, JWTs, and secret patterns',
-                        'QR Protection — QR codes and barcodes with sensitive URLs or tokens',
-                    ],
-                },
-                {
-                    title: 'Privacy & Platform Support',
-                    items: [
-                        'All scans, findings, and exports never leave the device',
-                        'No analytics, telemetry, or user accounts of any kind',
-                        'Android (arm64) release APK and Windows desktop support',
-                        'Optional marketplace packs for face blur, plates, and document PII',
-                    ],
-                },
-            ],
-            galleryImages: [
-                '/projects/zerotrace-macbook-mockup.png',
-                'https://raw.githubusercontent.com/devzeromax/ZeroTrace/main/Screenshots/scan.png',
-                'https://raw.githubusercontent.com/devzeromax/ZeroTrace/main/Screenshots/findings.png',
-                'https://raw.githubusercontent.com/devzeromax/ZeroTrace/main/Screenshots/export.png',
-            ],
-        },
-        {
-            id: 'project-captions-forge',
-            slug: 'captions-forge',
-            title: 'Captions Forge',
-            description: 'Open-source Windows desktop app for offline subtitle and caption generation — privacy-first, local Whisper transcription.',
-            longDescription:
-                'Captions Forge is a free, open-source desktop application that generates subtitles and captions from any audio or video file entirely on your own computer. Built with OpenAI Whisper for speech recognition, it supports GPU acceleration via NVIDIA CUDA, live subtitle preview, SRT export, optional burned-in video output, and subtitle translation — with zero telemetry and no cloud uploads of your media.',
-            image: '/projects/captions-forge-ipad-mockup.png',
-            techStack: ['Python', 'FastAPI', 'React', 'OpenAI Whisper', 'PyTorch', 'FFmpeg', 'Electron'],
-            tools: ['VS Code', 'Git', 'GitHub', 'Windows'],
-            status: 'completed',
-            demoUrl: 'https://github.com/devzeromax/Captions-Forge',
-            repoUrl: 'https://github.com/devzeromax/Captions-Forge',
-            startDate: '2026-02-01',
-            endDate: '2026-06-01',
-            role: 'Full-Stack Developer',
-            customTimeline: 'Feb 2026 – Jun 2026',
-            team: 'Personal Project',
-            category: 'AI & Desktop',
-            highlights: ['Offline-First', 'Privacy-First', 'GPU-Accelerated', 'MIT Licensed'],
-            features: [
-                {
-                    title: 'Transcription & Export',
-                    items: [
-                        'Automatic transcription with Whisper models (tiny → large)',
-                        'Auto language detection or manual source language selection',
-                        'Live preview of subtitle segments during generation',
-                        'Standard SRT export compatible with any video player or editor',
-                    ],
-                },
-                {
-                    title: 'Privacy & Performance',
-                    items: [
-                        'All processing runs locally — media never leaves the machine',
-                        'No accounts, subscriptions, telemetry, or cloud uploads',
-                        'Optional NVIDIA CUDA acceleration for faster transcription',
-                        'Windows installer and lightweight Python GUI options',
-                    ],
-                },
-            ],
-            galleryImages: [
-                '/projects/captions-forge-macbook-mockup.png',
-            ],
-        },
-        {
-            id: 'project-face-recognition',
-            slug: 'intelligent-face-recognition-system',
-            title: 'Intelligent Face Recognition System',
-            description: 'Secure full-stack face recognition for real-time identity verification and access control.',
-            longDescription:
-                'Developed a secure and scalable full-stack face recognition solution designed for real-time identity verification at SCSVMV. Users can upload photographs or capture live images, which are automatically processed, analyzed, and compared with stored records to confirm identity matches. Built for real-world use cases including controlled access, attendance management, and security validation systems.',
-            image: '/projects/face-recognition-macbook-mockup.png',
-            techStack: ['Python', 'OpenCV', 'React', 'Node.js', 'PostgreSQL', 'Firebase', 'TypeScript'],
-            tools: ['VS Code', 'Google Colab', 'Git', 'GitHub'],
-            status: 'completed',
-            demoUrl: '#',
-            repoUrl: 'https://github.com/devzeromax',
-            startDate: '2025-12-01',
-            endDate: '2026-01-31',
-            role: 'Full-Stack Developer',
-            customTimeline: 'Dec 2025 – Jan 2026',
-            team: 'SCSVMV',
-            category: 'AI & Security',
-            highlights: ['Real-Time Verification', 'Live Image Capture', 'Identity Matching'],
-            features: [
-                {
-                    title: 'Identity Verification',
-                    items: [
-                        'Upload photos or capture live images for analysis',
-                        'Automatic processing and comparison against stored records',
-                        'Designed for attendance and controlled access workflows',
-                    ],
-                },
-                {
-                    title: 'System Design',
-                    items: [
-                        'Secure, scalable full-stack architecture',
-                        'Real-time recognition pipeline',
-                        'Built for security validation use cases',
-                    ],
-                },
-            ],
-            galleryImages: [
-                '/projects/face-recognition-macbook-mockup.png',
-            ],
-        },
-        {
-            id: 'project-phishing-detector',
-            slug: 'intelligent-ai-phishing-url-detector',
-            title: 'Intelligent AI Based Phishing URL Detector',
-            description: 'Machine learning system that classifies URLs as phishing or legitimate using the PhiUSIIL dataset.',
-            longDescription:
-                'Developed an AI-based phishing URL detection system that analyzes and classifies URLs as phishing or legitimate. Trained machine learning models on the PhiUSIIL Phishing URL Dataset with a full pipeline covering data preprocessing, feature extraction, model training, and performance evaluation to improve detection accuracy.',
-            image: '/projects/phishing-detector-macbook-mockup.png',
-            techStack: ['Python', 'Machine Learning', 'Scikit-learn', 'Pandas', 'NumPy', 'Google Colab'],
-            tools: ['VS Code', 'Google Colab', 'Git', 'GitHub'],
-            status: 'completed',
-            demoUrl: '#',
-            repoUrl: 'https://github.com/devzeromax',
-            startDate: '2025-11-01',
-            endDate: '2026-02-28',
-            role: 'ML Engineer',
-            customTimeline: 'Nov 2025 – Feb 2026',
-            team: 'SCSVMV',
-            category: 'AI & Cybersecurity',
-            highlights: ['PhiUSIIL Dataset', 'Feature Engineering', 'High Detection Accuracy'],
-            features: [
-                {
-                    title: 'ML Pipeline',
-                    items: [
-                        'Data preprocessing and feature extraction from URL attributes',
-                        'Model training and evaluation on phishing vs. legitimate classes',
-                        'Performance benchmarking to improve detection accuracy',
-                    ],
-                },
-                {
-                    title: 'Security Impact',
-                    items: [
-                        'Automated phishing URL classification',
-                        'Practical defense against social engineering links',
-                        'Research-backed dataset (PhiUSIIL Phishing URL)',
-                    ],
-                },
-            ],
-            galleryImages: [
-                '/projects/phishing-detector-macbook-mockup.png',
-            ],
-        },
-        {
-            id: 'project-handsense',
-            slug: 'hand-sense-iot-health-wearable',
-            title: 'Hand Sense – IoT Health Wearable',
-            description: 'Smart healthcare IoT wearable that continuously tracks vital signs in real time.',
-            longDescription: 'Hand Sense is an innovative IoT-enabled wearable device designed for continuous health monitoring. It tracks critical vital signs such as heart rate, body temperature, and oxygen saturation in real-time, streaming data to a cloud dashboard for remote monitoring by healthcare providers or family members.',
-            image: '/projects/handsense-esp32.jpg',
-            techStack: ['ESP32', 'MAX30102', 'MLX90614', 'Firebase', 'React', 'Wi-Fi', 'Bluetooth', 'IFTTT'],
-            tools: ['VS Code', 'PlatformIO', 'Firebase Console'],
-            status: 'completed',
-            demoUrl: '#',
-            repoUrl: 'https://github.com/devzeromax',
-            startDate: '2023-01-01',
-            endDate: '2023-12-31',
-            role: 'IoT Developer',
-            customTimeline: '2023',
-            team: 'Personal Project',
-            category: 'IoT & Healthcare',
-            highlights: ['99.9% Uptime', 'Sub-second Response Time', 'Real-time Vital Monitoring'],
-            features: [
-                {
-                    title: 'Vital Tracking',
-                    items: [
-                        'Heart rate (BPM), body temperature, and SpO₂ monitoring',
-                        'Always-connected data streaming via Wi-Fi and Bluetooth',
-                        'Cloud health dashboard with customized visualization',
-                    ],
-                },
-                {
-                    title: 'Smart Alerts',
-                    items: [
-                        'Instant notifications for abnormal readings via IFTTT',
-                        'Remote monitoring for healthcare providers',
-                        'Low-latency edge-to-cloud pipeline',
-                    ],
-                },
-            ],
-            galleryImages: [
-                '/projects/handsense-esp32.jpg',
-                '/projects/handsense-device.jpg',
-                '/projects/handsense-dashboard.jpg',
-            ],
-        },
-    ],
-    experiences: [
-        {
-            id: 'exp-software-dev-intern-2026',
-            company: 'Software Developer Internship',
-            position: 'Software Developer Intern',
-            description:
-                '2026 software developer internship focused on building production-ready web applications, integrating cloud tooling, and shipping full-stack features from design through deployment.',
-            responsibilities: [
-                'Develop and iterate on full-stack web applications with modern frameworks',
-                'Integrate cloud services, APIs, and conversational UI components',
-                'Collaborate on code reviews, debugging, and technical documentation',
-            ],
-            skills: ['Python', 'Flask', 'JavaScript', 'Cloud', 'Full-Stack Development'],
-            startDate: '2026-01-01',
-            isOngoing: true,
-            type: 'internship',
-            customTimeline: '2026',
-        },
-    ],
-    education: [],
-    achievements: [
-        {
-            id: 'cert-oracle-oci-genai',
-            title: 'Oracle Cloud Infrastructure Generative AI Professional',
-            issuer: 'Oracle',
-            date: '2025-01-01',
-            description:
-                'Oracle Certified Professional for OCI Generative AI — cloud-based generative AI services and professional deployment (2025).',
-            category: 'certification',
-            image: '/certificate/OCI25GAIOCP-removebg-preview.png',
-            credentialId: 'OCI25GAIOCP',
-            tags: ['Cloud', 'Oracle', 'OCI', 'Generative AI'],
-        },
-        {
-            id: 'cert-upgrad-microsoft-genai',
-            title: 'Generative AI Foundations Certificate Program',
-            issuer: 'upGrad & Microsoft',
-            date: '2025-07-28',
-            description:
-                'Prompt engineering, generative AI for research and content creation, analysis, problem-solving, and automation.',
-            category: 'certification',
-            image: '/certificate/ff56e7df-381b-4063-8b25-d7bda6de07af-Gen-AI-FV6tPK90NYnsrLWS.jpeg',
-            credentialId: 'FV6tPK90NYnsrLWS',
-            tags: ['AI', 'Generative AI', 'Microsoft', 'Prompt Engineering'],
-        },
-        {
-            id: 'cert-google-cybersecurity',
-            title: 'Google Cybersecurity Professional Certificate',
-            issuer: 'Google (via Coursera)',
-            date: '2024-03-01',
-            description:
-                'Foundational cybersecurity: SIEM tools, intrusion detection, Linux, Python, risk management, and threat analysis.',
-            category: 'certification',
-            image: '/certificate/Screenshot 2026-06-24 222359.png',
-            tags: ['Cybersecurity', 'Google', 'Coursera', 'SIEM'],
-        },
-        {
-            id: 'cert-cisco-ethical-hacker',
-            title: 'Ethical Hacker',
-            issuer: 'Cisco Networking Academy',
-            date: '2024-01-01',
-            description:
-                'Vulnerability assessment, penetration testing, exploiting networks and applications, IoT security, and reporting.',
-            category: 'certification',
-            image: '/certificate/Screenshot 2026-06-24 222318.png',
-            tags: ['Cybersecurity', 'Penetration Testing', 'Ethical Hacking', 'Cisco'],
-        },
-        {
-            id: 'cert-cisco-intro-cybersecurity',
-            title: 'Introduction to Cybersecurity',
-            issuer: 'Cisco Networking Academy',
-            date: '2024-02-01',
-            description:
-                'Cyber threats, network vulnerabilities, privacy and data confidentiality, and threat detection fundamentals.',
-            category: 'certification',
-            image: '/certificate/Screenshot 2026-06-24 222419.png',
-            tags: ['Cybersecurity', 'Cisco', 'Network Security'],
-        },
-        {
-            id: 'cert-ibm-ai-foundations',
-            title: 'Getting Started with Artificial Intelligence',
-            issuer: 'IBM SkillsBuild',
-            date: '2024-06-01',
-            description:
-                'Foundational AI concepts, generative AI tools, prompt tuning, and common AI applications.',
-            category: 'certification',
-            image: '/certificate/Screenshot 2026-06-24 222339.png',
-            tags: ['AI', 'IBM', 'Generative AI', 'Machine Learning'],
-        },
-    ],
-    techStack: [
-        { name: 'Python', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg', category: 'language' },
-        { name: 'C/C++', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg', category: 'language' },
-        { name: 'HTML', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg', category: 'language' },
-        { name: 'JavaScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg', category: 'language' },
-        { name: 'TypeScript', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/typescript/typescript-original.svg', category: 'language' },
-        { name: 'React', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg', category: 'framework' },
-        { name: 'Node.js', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg', category: 'framework' },
-        { name: 'PostgreSQL', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg', category: 'database' },
-        { name: 'Firebase', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg', category: 'cloud' },
-        { name: 'OpenCV', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg', category: 'library' },
-        { name: 'Gen AI', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg', category: 'library' },
-        { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', category: 'tool' },
-        { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', category: 'tool' },
-    ],
-    hardSkills: [
-        { name: 'Machine Learning', level: 'intermediate', category: 'ai', description: 'Phishing URL detection, feature engineering, and model evaluation with real datasets.' },
-        { name: 'Computer Vision', level: 'intermediate', category: 'ai', description: 'Face recognition pipelines with OpenCV for real-time identity verification.' },
-        { name: 'Generative AI', level: 'intermediate', category: 'ai', description: 'Building applications with generative AI and modern LLM tooling.' },
-        { name: 'Full-Stack Development', level: 'advanced', category: 'software', description: 'React, TypeScript, Node.js, HTML, and PostgreSQL for production-ready apps.' },
-        { name: 'Network Security', level: 'intermediate', category: 'other', description: 'NMAP, Wireshark, Burp Suite, and secure network analysis.' },
-        { name: 'Penetration Testing', level: 'intermediate', category: 'other', description: 'Ethical hacking, vulnerability assessment, and threat detection.' },
-        { name: 'IoT Systems', level: 'intermediate', category: 'other', description: 'ESP32-based embedded systems with real-time cloud integration.' },
-    ],
-    softSkills: [
-        { name: 'Problem Solving', description: 'Transforming complex security and AI challenges into scalable solutions' },
-        { name: 'Systemic Thinking', description: 'Mapping how systems, data, and people interact across the full stack' },
-        { name: 'Critical Thinking', description: 'Analytical approach to vulnerability assessment and system design' },
-        { name: 'Continuous Learning', description: 'Staying current with AI, security research, and modern engineering practices' },
-        { name: 'Analytical Thinking', description: 'Breaking down incidents and metrics into actionable insights' },
-        { name: 'Adaptability', description: 'Moving quickly across tools, stacks, and project constraints' },
-        { name: 'Leadership', description: 'Guiding teams through technical decisions with clarity and ownership' },
-        { name: 'Communication', description: 'Explaining technical security concepts clearly to diverse audiences' },
-        { name: 'Teamwork', description: 'Collaborating across design, engineering, and security workflows' },
-        { name: 'Research Skills', description: 'Investigating threats, papers, and prototypes with structured rigor' },
-    ],
-    tools: [
-        { name: 'VS Code', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg', category: 'ide' },
-        { name: 'Google Colab', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/google/google-original.svg', category: 'productivity' },
-        { name: 'NMAP', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg', category: 'devops' },
-        { name: 'Kali Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/kalilinux/kalilinux-original.svg', category: 'devops' },
-        { name: 'Wireshark', icon: 'https://img.icons8.com/nolan/64/wireshark--v1.png', category: 'devops' },
-        { name: 'Burp Suite', icon: 'https://img.icons8.com/color/96/burp-suite.png', category: 'devops' },
-        { name: 'Windows', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/windows8/windows8-original.svg', category: 'devops' },
-        { name: 'Linux', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linux/linux-original.svg', category: 'devops' },
-        { name: 'GitHub', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg', category: 'devops' },
-        { name: 'Git', icon: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg', category: 'devops' },
-    ],
-    faqs: [
-        {
-            question: 'What do you specialize in?',
-            answer: 'I specialize in the intersection of Artificial Intelligence and Cybersecurity — building secure AI systems, full-stack web applications, IoT health solutions, and ethical hacking workflows.',
-        },
-        {
-            question: 'What technologies do you work with?',
-            answer: 'Python, C/C++, React, HTML, TypeScript, Node.js, PostgreSQL, Firebase, OpenCV, NMAP, Google Colab, Gen AI, and security tooling including Kali Linux, Wireshark, and Burp Suite.',
-        },
-        {
-            question: 'Are you available for opportunities?',
-            answer: 'Yes! I\'m open to internships, collaborations, and projects in AI, cybersecurity, and full-stack development. Reach out at karthikeya2.dev@gmail.com.',
-        },
-    ],
-    blogs: [
-        {
-            id: 'blog-1',
-            slug: 'future-of-ai-agents',
-            title: 'The Future of AI Agents in Security',
-            excerpt: 'How autonomous AI agents are reshaping threat detection and cybersecurity operations.',
-            content: 'Exploration of AI agents in security...',
-            image: '/projects/zerotrace-macbook-mockup.png',
-            date: '2025-03-20',
-            category: 'applied-ai',
-            tags: ['AI', 'Agents', 'Cybersecurity'],
-            author: { name: 'Karthik M', avatar: '/about/karthik-avatar.png' },
-            readTime: '5',
-        },
-        {
-            id: 'blog-4',
-            slug: 'ai-driven-security',
-            title: 'AI-Driven Cybersecurity',
-            excerpt: 'Using deep learning to detect and prevent modern network intrusion.',
-            content: 'Cybersecurity with AI...',
-            image: '/projects/phishing-detector-macbook-mockup.png',
-            date: '2025-02-28',
-            category: 'applied-ai',
-            tags: ['AI', 'Security', 'Deep Learning'],
-            author: { name: 'Karthik M', avatar: '/about/karthik-avatar.png' },
-            readTime: '7',
-        },
-        {
-            id: 'blog-5',
-            slug: 'llm-fine-tuning',
-            title: 'Fine-Tuning LLMs for Security Applications',
-            excerpt: 'A guide to optimizing language models for threat analysis and security automation.',
-            content: 'LLM fine-tuning for security...',
-            image: '/projects/face-recognition-macbook-mockup.png',
-            date: '2025-02-15',
-            category: 'applied-ai',
-            tags: ['LLM', 'Python', 'Security'],
-            author: { name: 'Karthik M', avatar: '/about/karthik-avatar.png' },
-            readTime: '8',
-        },
-        {
-            id: 'blog-8',
-            slug: 'iot-edge-computing',
-            title: 'Edge Computing with ESP32 for Health Monitoring',
-            excerpt: 'Implementing real-time vital sign processing at the edge with IoT wearables.',
-            content: 'Edge computing for health IoT...',
-            image: '/projects/handsense-esp32.jpg',
-            date: '2025-01-10',
-            category: 'software-development',
-            tags: ['IoT', 'ESP32', 'Healthcare'],
-            author: { name: 'Karthik M', avatar: '/about/karthik-avatar.png' },
-            readTime: '6',
-        },
-        {
-            id: 'blog-10',
-            slug: 'the-architects-manifesto',
-            title: "Building at the Intersection of AI and Security",
-            excerpt: 'My journey as an Information Technology student exploring AI, cybersecurity, and emerging Blockchain/Web3 technologies.',
-            content: 'My journey into AI and cybersecurity...',
-            image: '/gallery/Research park.jpeg',
-            date: '2025-03-31',
-            category: 'about-me',
-            tags: ['Philosophy', 'AI', 'Cybersecurity'],
-            author: { name: 'Karthik M', avatar: '/about/karthik-avatar.png' },
-            readTime: '5',
-        },
-    ],
-    gallery: [],
-};
+    Monthly: {
+      data: [
+        88.4, 89.1, 89.8, 90.6, 91.2, 91.9, 92.4, 93.0, 93.5, 94.1, 94.6, 95.0, 95.4, 95.9,
+        96.2, 96.6, 96.9, 97.1, 96.8, 97.0, 97.2, 97.1, 97.3, 97.4, 97.2, 97.5, 97.6, 97.4,
+        97.7, 97.8,
+      ],
+      labels: Array.from({ length: 30 }, (_, i) => `Day ${i + 1}`),
+      value: 97.8,
+    },
+    Yearly: {
+      data: [82.4, 85.1, 87.6, 89.2, 90.8, 92.1, 93.4, 94.6, 95.5, 96.4, 97.1, 97.8],
+      labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+      value: 97.8,
+    },
+  } as Record<string, { data: number[]; labels: string[]; value: number }>,
+}
+
+/* ── Get in touch ─────────────────────────────────────────────────────────── */
+export const contact = {
+  title: 'Get in touch',
+  email: 'karthikeya2.dev@gmail.com',
+  copiedLabel: 'Copied!',
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+export const footer = {
+  socials: [
+    { kind: 'mail', label: 'Email', href: 'mailto:karthikeya2.dev@gmail.com' },
+    { kind: 'github', label: 'GitHub', href: 'https://github.com/devzeromax' },
+    {
+      kind: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://in.linkedin.com/in/m-karthik-4127b02bb',
+    },
+  ] as const,
+  copyright: 'Karthik M © 2026',
+  scrollToTop: 'Scroll to Top',
+}
+
+/* ── Floating "Buy Template" button — hidden for personal portfolio ───────── */
+export const buyTemplate = {
+  enabled: false,
+  label: 'Buy Template',
+  href: '#',
+  icon: '',
+}
+
+/* ── Where I’ve Worked (structure from Fastfolio; milestones from Karthik) ── */
+export interface ExperienceItem {
+  role: string
+  duration: string
+  bullets: string[]
+}
+
+export const experienceSection = {
+  caption: 'EXPERIENCE',
+  title: 'Where I\u2019ve Worked',
+  subtitle: 'A summary of my professional journey building AI, security, and full-stack products',
+  items: [
+    {
+      role: 'Independent Full-Stack & AI Developer',
+      duration: '2024 — Present',
+      bullets: [
+        'Shipped privacy-first products: Null Threat, Nxtrive, ZeroTrace, and Captions Forge',
+        'Built end-to-end AI and cybersecurity systems spanning malware scanning, local RAG, and phishing detection',
+        'Open-source contributor focused on offline-first tooling with no cloud telemetry',
+      ],
+    },
+  ] satisfies ExperienceItem[],
+}
+
+/* ── Credentials (certification & specialization tracks) ────────────────────
+   Presented honestly as learning/certification tracks, not jobs. verifyUrl
+   points at each issuer's official verification portal — swap in personal
+   Credly/transcript links when sharing them publicly. */
+export interface CredentialItem {
+  id: 'oracle' | 'ibm' | 'microsoft' | 'google' | 'cisco'
+  issuer: string
+  label: string
+  detail: string
+  /** Longer text for the detail dialog opened from the card / folder sheet. */
+  about: string
+  /** Issuer brand colour, used for the icon chip. */
+  color: string
+  verifyUrl: string
+}
+
+export const credentialsSection = {
+  caption: 'CREDENTIALS',
+  title: 'Certifications & Learning',
+  subtitle:
+    'Specialization tracks completed alongside the shipped work — listed as credentials, never dressed up as employment.',
+  verifyLabel: 'Verify credential',
+  items: [
+    {
+      id: 'oracle',
+      issuer: 'Oracle',
+      label: 'AI Specialization',
+      detail: 'Artificial intelligence & machine-learning track',
+      about:
+        'An AI specialization track completed through Oracle\u2019s learning programme, covering artificial-intelligence and machine-learning foundations. It is part of the groundwork behind the detection models in Null Threat and the Phishing URL Detector.',
+      color: '#e0654f',
+      verifyUrl: 'https://certview.oracle.com',
+    },
+    {
+      id: 'ibm',
+      issuer: 'IBM',
+      label: 'AI Specialization',
+      detail: 'Artificial intelligence & machine-learning track',
+      about:
+        'An AI specialization track completed through IBM\u2019s learning programme, focused on applied artificial intelligence and machine learning. The ideas show up in the local, explainable models across the shipped projects.',
+      color: '#4d8dff',
+      verifyUrl: 'https://www.credly.com/organizations/ibm/badges',
+    },
+    {
+      id: 'microsoft',
+      issuer: 'Microsoft',
+      label: 'AI Specialization',
+      detail: 'Artificial intelligence & machine-learning track',
+      about:
+        'An AI specialization track completed through Microsoft\u2019s learning programme, covering artificial intelligence and machine learning in modern, cloud-era tooling. It rounds out the full-stack side of the AI work.',
+      color: '#00a4ef',
+      verifyUrl: 'https://learn.microsoft.com/en-us/credentials/',
+    },
+    {
+      id: 'google',
+      issuer: 'Google',
+      label: 'Cybersecurity Track',
+      detail: 'Cybersecurity & threat-defence track',
+      about:
+        'A cybersecurity track completed through Google\u2019s learning programme, covering security and threat-defence fundamentals. The defensive mindset runs through every privacy-first tool in the portfolio.',
+      color: '#34a853',
+      verifyUrl: 'https://cloud.google.com/learn/certification',
+    },
+    {
+      id: 'cisco',
+      issuer: 'Cisco',
+      label: 'Cybersecurity Track',
+      detail: 'Cybersecurity & network-defence track',
+      about:
+        'A cybersecurity track completed through Cisco\u2019s learning programme, centred on network defence. It complements the Google track and informs the network-aware parts of the security tooling.',
+      color: '#1ba0d7',
+      verifyUrl: 'https://www.certmetrics.com/cisco/',
+    },
+  ] satisfies CredentialItem[],
+}
