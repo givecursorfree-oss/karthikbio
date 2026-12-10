@@ -2759,16 +2759,21 @@ section .cred-folder .gf-root[data-open] {
 .certificate-wheel .bg-muted:has(> img:not([hidden])) > span { visibility: hidden; }
 .certificate-wheel .bg-muted > span { font-size: clamp(14px, 4vw, 20px); font-weight: 600; }
 
+.certificate-wheel-shell {
+  --wheel-height: max(24rem, 100svh);
+  height: calc(var(--wheel-height) + var(--certificate-scroll-steps, 0) * 240px);
+}
+
+.certificate-wheel-shell .certificate-wheel {
+  position: sticky;
+  top: 0;
+  height: var(--wheel-height);
+}
+
 @media (width < 640px) {
   .certificate-wheel-shell {
     --wheel-height: clamp(29rem, 76svh, 36rem);
-    height: calc(var(--wheel-height) + var(--certificate-scroll-steps, 0) * 144px);
-  }
-
-  .certificate-wheel {
-    position: sticky;
-    top: 0;
-    height: var(--wheel-height);
+    height: calc(var(--wheel-height) + (var(--certificate-scroll-steps, 1) - 1) * 200px);
   }
 
   .certificate-wheel .works-wheel-label {

@@ -27,8 +27,8 @@ export function CredentialsSection() {
     <div
       id="credentials"
       ref={scrollTrack}
-      className="certificate-wheel-shell h-[100svh] min-h-[24rem] w-full"
-      style={{ '--certificate-scroll-steps': items.length - 1 } as CSSProperties}
+      className="certificate-wheel-shell w-full"
+      style={{ '--certificate-scroll-steps': items.length } as CSSProperties}
     >
       <WorksWheel
         scrollTrack={scrollTrack}

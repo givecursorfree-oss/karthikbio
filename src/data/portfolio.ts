@@ -15,7 +15,6 @@ export const meta = {
   description:
     'AI enthusiast, ethical hacker, and full-stack developer building secure AI systems and privacy-first products.',
   favicon: '/karthik-avatar.png',
-  ogImage: `${IMG}/null-threat-macbook-mockup.png`,
 }
 
 /* ── Header / identity ────────────────────────────────────────────────────── */
