@@ -1110,11 +1110,17 @@
   .portfolio-intro-overlay { opacity: 1 !important; }
 
   @media (max-width: 767px) and (orientation: portrait) {
+    .portfolio-intro-overlay {
+      background: radial-gradient(ellipse at bottom left, #7d101e, transparent 66%),
+        radial-gradient(ellipse at top right, #60101c, transparent 54%), #080306 !important;
+    }
+
     .loader-bg-override {
       bottom: auto !important;
       height: 56.25vw !important;
       transform: scaleY(var(--portfolio-shader-scale, 1));
       transform-origin: top center;
+      opacity: 0.26;
     }
   }
 
