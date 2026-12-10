@@ -121,6 +121,7 @@ export function WorksWheel({
   // everything else is written to the DOM, so turning the wheel is not a render.
   const turn = React.useRef(0);
   const target = React.useRef(0);
+  const requestDraw = React.useRef<(() => void) | null>(null);
   const [active, setActive] = React.useState(0);
   const [stage, setStage] = React.useState<Stage>({ w: 0, h: 0 });
 
@@ -183,8 +184,12 @@ export function WorksWheel({
     let frame = 0;
     const { ringR, ringScale, drumR, bow } = metrics;
 
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(draw);
+    };
+
     const draw = () => {
-      frame = requestAnimationFrame(draw);
+      frame = 0;
       const gap = target.current - turn.current;
       if (Math.abs(gap) < 0.0005) turn.current = target.current;
       else turn.current += gap * (reduced ? 1 : EASE);
@@ -227,10 +232,15 @@ export function WorksWheel({
       if (titleRef.current) titleRef.current.style.opacity = String(metrics.compact ? 0 : m);
       const near = clamp(Math.round(pos), 0, last);
       setActive((prev) => (prev === near ? prev : near));
+      if (turn.current !== target.current) schedule();
     };
 
-    frame = requestAnimationFrame(draw);
-    return () => cancelAnimationFrame(frame);
+    requestDraw.current = schedule;
+    schedule();
+    return () => {
+      requestDraw.current = null;
+      cancelAnimationFrame(frame);
+    };
   }, [metrics, stage.h, count, last, reduced]);
 
   const followPage = metrics.compact && scrollTrack !== undefined;
@@ -244,7 +254,11 @@ export function WorksWheel({
       if (distance <= 0) return;
       const progress = clamp(-track.getBoundingClientRect().top / distance, 0, 1);
       const position = progress * last;
-      target.current = 1 + (reduced ? Math.round(position) : position);
+      const next = 1 + (reduced ? Math.round(position) : position);
+      if (next !== target.current) {
+        target.current = next;
+        requestDraw.current?.();
+      }
     };
 
     sync();
@@ -269,6 +283,7 @@ export function WorksWheel({
   const to = React.useCallback(
     (next: number) => {
       target.current = clamp(next, metrics.compact ? 1 : 0, last + 1);
+      requestDraw.current?.();
     },
     [last, metrics.compact],
   );

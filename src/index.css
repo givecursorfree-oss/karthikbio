@@ -2719,15 +2719,23 @@ section .cred-folder .gf-root[data-open] {
   }
 }
 
-/* Touch has no hover to trigger the glow, so it simply rests ON behind
-   the object (Apollo's mobile Work variant is named MobileGlow for the
-   same reason). Capability query, not a width guess (mobile-native §1/§2). */
-@media (hover: none) {
-  .project-card-blur {
-    opacity: 1;
-    transform: scale(1.04);
-  }
+/* Let project copy grow with wrapped titles and descriptions on phones. */
+@media (max-width: 767px) {
+  .project-card { height: auto; align-items: stretch; }
+  .project-card-image-wrap { height: auto; aspect-ratio: 4 / 3; margin-top: 0; }
+  .project-meta { position: relative; inset: auto; height: auto; padding: 8px 12px 16px; gap: 12px; }
+  .project-content { height: auto; }
+  .project-badge { height: auto; min-height: 30px; max-width: 100%; }
+  .project-badge-text { white-space: normal; }
 }
+
+@media (hover: none), (max-width: 767px) {
+  .project-card-blur { display: none; }
+  .project-card-image { opacity: 1 !important; transform: none !important; will-change: auto; }
+  .project-card-image img { filter: none; }
+}
+
+
 
 @media (prefers-reduced-motion: reduce) {
   .project-card-blur {
