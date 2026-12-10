@@ -1109,21 +1109,6 @@
 
   .portfolio-intro-overlay { opacity: 1 !important; }
 
-  @media (max-width: 767px) and (orientation: portrait) {
-    .portfolio-intro-overlay {
-      background: radial-gradient(ellipse at bottom left, #7d101e, transparent 66%),
-        radial-gradient(ellipse at top right, #60101c, transparent 54%), #080306 !important;
-    }
-
-    .loader-bg-override {
-      bottom: auto !important;
-      height: 56.25vw !important;
-      transform: scaleY(var(--portfolio-shader-scale, 1));
-      transform-origin: top center;
-      opacity: 0.26;
-    }
-  }
-
   #main [data-framer-root] > .framer-1azkxcl,
   #__framer-badge-container, #__framer-editorbar-container {
     display: none !important;
@@ -1166,18 +1151,6 @@
     <!-- End of bodyEnd -->
 <script>
 (() => {
-  // Render the portrait shader in the same 16:9 proportions as the desktop
-  // design, then stretch just the background layer to the visible frame.
-  const sizeShader = () => {
-    const shaderHeight = window.innerWidth * 9 / 16;
-    document.documentElement.style.setProperty(
-      '--portfolio-shader-scale',
-      String(window.innerHeight / shaderHeight)
-    );
-  };
-  sizeShader();
-  window.addEventListener('resize', sizeShader, { passive: true });
-
   if (window.parent === window) return;
   let appeared = false;
   let previousOpacity = 1;
